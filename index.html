@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false">Dark mode</button>
+    </header>
+
+    <section class="balance" aria-live="polite">
+      <p class="balance-label">Total balance</p>
+      <p class="balance-amount" id="total-balance">$0.00</p>
+    </section>
+
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Add transaction</h2>
+      <form id="transaction-form" novalidate>
+        <div class="field">
+          <label for="item-name">Item name</label>
+          <input type="text" id="item-name" placeholder="e.g. Cilok" maxlength="60" autocomplete="off">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="item-amount">Amount</label>
+            <input type="number" id="item-amount" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="item-category">Category</label>
+            <select id="item-category"></select>
+          </div>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button type="submit" class="btn btn-primary">Add transaction</button>
+      </form>
+
+      <form id="category-form" class="category-form" novalidate>
+        <label for="new-category">Need another category?</label>
+        <div class="inline">
+          <input type="text" id="new-category" placeholder="e.g. Health" maxlength="20" autocomplete="off">
+          <button type="submit" class="btn btn-secondary">Add category</button>
+        </div>
+        <p class="form-error" id="category-error" role="alert"></p>
+      </form>
+    </section>
+
+    <div class="columns">
+      <section class="card" aria-labelledby="list-title">
+        <div class="card-head">
+          <h2 id="list-title">Transactions</h2>
+          <div class="sort">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="newest">Newest first</option>
+              <option value="amount-desc">Amount: high to low</option>
+              <option value="amount-asc">Amount: low to high</option>
+              <option value="category">Category (A to Z)</option>
+            </select>
+          </div>
+        </div>
+        <ul class="tx-list" id="transaction-list"></ul>
+        <p class="empty" id="list-empty">No transactions yet. Add your first one above.</p>
+      </section>
+
+      <section class="card" aria-labelledby="chart-title">
+        <h2 id="chart-title">Spending by category</h2>
+        <div class="chart-wrap" id="chart-wrap">
+          <canvas id="spending-chart" aria-label="Pie chart of spending by category" role="img"></canvas>
+        </div>
+        <p class="empty" id="chart-empty">Add a transaction to see your spending chart.</p>
+        <ul class="legend" id="chart-legend"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
